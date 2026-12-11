@@ -1,149 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raoni F. S. Teixeira, PhD</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f8f9fa;
-            color: #333;
-        }
-        header {
-            background: #2c3e50;
-            color: white;
-            padding: 2.5rem 0;
-            text-align: center;
-            border-bottom: 4px solid #3498db;
-        }
-        main {
-            margin: 2rem auto;
-            padding: 2.5rem;
-            max-width: 850px;
-            background: white;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-            border-radius: 5px;
-        }
-        section {
-            margin-bottom: 2.5rem;
-        }
-        h1 {
-            margin-bottom: 0.5rem;
-        }
-        h2 {
-            color: #2c3e50;
-            border-bottom: 2px solid #ecf0f1;
-            padding-bottom: 0.5rem;
-            margin-top: 1.5rem;
-        }
-        footer {
-            text-align: center;
-            padding: 1.5rem 0;
-            background: #2c3e50;
-            color: white;
-            font-size: 0.9rem;
-        }
-        a {
-            color: #2980b9;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        a:hover {
-            color: #3498db;
-            text-decoration: underline;
-        }
-        ul {
-            padding-left: 1.8rem;
-            line-height: 1.8;
-        }
-        .contact-info {
-            margin: 1.2rem 0;
-            line-height: 1.8;
-        }
-        .position {
-            font-weight: 600;
-            font-size: 1.1rem;
-            margin: 0.8rem 0;
-        }
-        .institution {
-            font-style: italic;
-            margin-bottom: 1rem;
-            display: block;
-        }
-        .social-links {
-            margin-top: 1rem;
-        }
-        .social-links a {
-            margin: 0 0.5rem;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Raoni F. S. Teixeira, Associate Professor at the Federal University of Mato Grosso (UFMT). Computer vision and machine learning.">
+<title>Raoni F. S. Teixeira, PhD</title>
+<style>
+  :root {
+    --text: #222;
+    --muted: #666;
+    --rule: #ddd;
+    --link: #1a5fb4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--text);
+    font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 3rem;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header {
+    margin-bottom: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 150px;
+    gap: 2rem;
+    align-items: center;
+  }
+  header .photo {
+    width: 150px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+  header h1 {
+    font-size: 2.1rem;
+    font-weight: normal;
+    margin: 0 0 0.4rem;
+    letter-spacing: 0.01em;
+  }
+  header .role { margin: 0; }
+  header .affil { margin: 0; color: var(--muted); }
+  header .links {
+    margin-top: 0.9rem;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+  header .links a + a::before {
+    content: "·";
+    color: var(--muted);
+    margin: 0 0.55rem;
+    display: inline-block;
+  }
+
+  h2 {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.35rem;
+    margin: 2.6rem 0 1rem;
+  }
+  h3 { font-size: 1.02rem; margin: 1.1rem 0 0.2rem; }
+  p { margin: 0 0 0.9rem; }
+  ul { margin: 0; padding-left: 1.2rem; }
+
+  .note { color: var(--muted); font-size: 0.92rem; }
+
+  /* dated lists: education, service */
+  .dated { list-style: none; padding: 0; }
+  .dated li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    margin-bottom: 0.45rem;
+  }
+  .dated .when {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* publications */
+  .pubs { list-style: none; padding: 0; }
+  .pubs li { margin-bottom: 0.85rem; }
+  .pubs .title { font-weight: 600; }
+  .pubs .venue { font-style: italic; }
+  .pubs .me { text-decoration: underline; text-underline-offset: 2px; }
+
+  .project p { margin-bottom: 0.5rem; }
+
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .page { padding-top: 2rem; }
+    .dated li { grid-template-columns: 1fr; gap: 0; }
+    header { grid-template-columns: 1fr; gap: 1rem; }
+    header .photo { grid-row: 1; width: 120px; height: 144px; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <h1>Raoni F. S. Teixeira, PhD</h1>
-        <div class="position">Associate Professor</div>
-        <div class="institution">Federal University of Mato Grosso (UFMT)</div>
-        <div class="social-links">
-            <a href="mailto:raoni.teixeira@ufmt.br">✉ Email</a>
-            <a href="https://www.linkedin.com/in/raoni-f-s-teixeira-40394a7/" target="_blank">🔗 LinkedIn</a>
-        </div>
-    </header>
+<div class="page">
 
-    <main>
-        <section id="about">
-            <h2>About Me</h2>
-            <p>Computer Scientist and Researcher with 10+ years of experience developing AI solutions, leading R&D teams, and bridging academic research with industrial applications. My expertise spans computer vision, data systems, and translating cutting-edge research into practical solutions.</p>
-            <p>I hold a Doctorate in Computer Science from the University of Campinas (UNICAMP, 2016) and currently serve as Associate Professor at UFMT, where I lead research projects and mentor students in artificial intelligence.</p>
-        </section>
+  <header>
+    <div>
+    <h1>Raoni F. S. Teixeira</h1>
+    <p class="role">Associate Professor</p>
+    <p class="affil">Department of Electrical Engineering, School of Architecture, Engineering and Technology (FAET)<br>
+      Federal University of Mato Grosso (UFMT), Cuiabá, Brazil</p>
+    <nav class="links">
+      <a href="mailto:raoni.teixeira@ufmt.br">Email</a>
+      <a href="http://lattes.cnpq.br/5079017129840047">Lattes CV</a>
+      <a href="https://github.com/raoni-teixeira">GitHub</a>
+      <a href="https://www.linkedin.com/in/raoni-f-s-teixeira-40394a7/">LinkedIn</a>
+    </nav>
+    </div>
+    <img class="photo" src="img/raoni.jpg" alt="Photo of Raoni F. S. Teixeira" width="150" height="180">
+  </header>
 
-        <section id="research">
-            <h2>Research Interests</h2>
-            <ul>
-                <li>Artificial Intelligence and Machine Learning</li>
-                <li>Computer Vision and Pattern Recognition</li>
-                <li>Data Science and Intelligent Systems</li>
-                <li>Applied AI for Industry</li>
-            </ul>
-        </section>
+  <section id="about">
+    <h2>About</h2>
+    <p>I am an Associate Professor at the Federal University of Mato Grosso (UFMT), Brazil. I received my Ph.D. (2016) and M.Sc. (2011) in Computer Science from the University of Campinas (UNICAMP), where I worked on fingerprint image analysis under the supervision of Prof. Neucimar J. Leite.</p>
+    <p>My research is in computer vision, pattern recognition and machine learning, and in how these methods can be applied to real engineering problems. Current work focuses on transportation infrastructure: automatic inspection of highways, traffic monitoring and large-scale road data collection, much of it in partnership with industry. I also work on learning-based control of power electronic converters.</p>
+  </section>
 
-        <section id="teaching">
-            <h2>Teaching</h2>
-            <h3>Current Courses</h3>
-            <ul>
-                <li><a href="/meta/">Metaheuristics - 2026/1</a> (Graduate - pt-br)</li>
-                <li><a href="/prog/">Introdution to Computer Programming - 2026/1</a> (Undergraduate - pt-br)</li>
-            </ul>
-            
-            <h3>Past Courses</h3>
-            <ul>
-                <li><a href="/ia/">Artificial Intelligence - 2025/2</a> (Undergraduate)</li>
-                <li><a href="/prog/20252/">Introduction to Computer Programming - 2025/2</a> (Undergraduate)</li>
-                <li>Machine Learning</li>
-                <li>Data Structures and Algorithms</li>
-                <li>Design and Analysis of Algorithms</li>
-                <li>Computer Vision</li>
-            </ul>
-        </section>
+  <section id="research">
+    <h2>Research Interests</h2>
+    <ul>
+      <li>Computer vision and image processing</li>
+      <li>Pattern recognition and machine learning</li>
+      <li>Intelligent transportation systems and infrastructure monitoring</li>
+      <li>Learning-based control: reinforcement learning and neuroevolution for power electronics</li>
+      <li>AI applications in electrical power systems</li>
+      <li>Biometrics</li>
+    </ul>
+  </section>
 
-        <section id="contact">
-            <h2>Contact</h2>
-            <div class="contact-info">
-                <p>📍 Department of Electrical Engineering, <br>
-                FAET - School of Architecture, Engineering and Technology <br>
-                Federal University of Mato Grosso<br>
-                Cuiabá, MT - Brazil</p>
-                <p>📧 <a href="mailto:raoni.teixeira@ufmt.br">raoni.teixeira@ufmt.br</a></p>
-                
-            </div>
-        </section>
-    </main>
+  <section id="projects">
+    <h2>Current Projects</h2>
+    <div class="project">
+      <h3>Computer Vision for Highway Asset Management</h3>
+      <p class="note">In partnership with Nova Rota do Oeste (BR-163 concessionaire, Mato Grosso)</p>
+      <p>Automatic inspection of highways from video: detection of pavement defects such as cracks and patches, roadside vegetation monitoring, and geolocation of traffic signs and other roadside objects.</p>
+    </div>
+    <div class="project">
+      <h3>Instrumented Vehicle for Road Data Collection</h3>
+      <p>A van equipped with embedded sensors for large-scale data acquisition on roads, providing the data used for pavement and roadside analysis.</p>
+    </div>
+    <div class="project">
+      <h3>Learning-Based Control of Power Electronic Converters</h3>
+      <p>Reinforcement learning and neuroevolution as alternatives to classical and model predictive controllers: voltage control of buck DC-DC converters and finite-control-set control of three-phase voltage-source inverters with LC filters. Controllers are trained on exact switched-circuit simulators developed in the project and validated against ngspice and Simulink replicas of the same circuits. Neural architecture search for neural-network-based MPC is carried out in collaboration with Josiel Moraes.</p>
+    </div>
+  </section>
 
-    <footer>
-        <p>&copy; 2025 Raoni F. S. Teixeira. All rights reserved.</p>
-    </footer>
+  <section id="publications">
+    <h2>Selected Publications</h2>
+    <ul class="pubs">
+      <li>O. A. Guedes, L. J. P. S. G. Moussa, L. R. A. Estrela, <span class="me">R. F. S. Teixeira</span>, C. R. A. Estrela, R. V. A. Monteiro, G. Lai, C. Estrela.
+        <span class="title">Deep learning-based detection of simulated root resorption in scenarios involving image-degrading artifacts: an in vitro study.</span>
+        <span class="venue">Dental Traumatology</span>, 2026.</li>
+      <li>M. Souza, F. A. Faria, <span class="me">R. F. S. Teixeira</span>, M. Pamplona Segundo.
+        <span class="title">FaceMixup: Enhancing facial expression recognition through mixed face regularization.</span>
+        <span class="venue">Lecture Notes in Computer Science</span>, Springer, 2026.</li>
+      <li>M. Reis Santos, B. Rocha Aguiar, E. Rigazzo Oliveira, T. M. Ventura, <span class="me">R. F. S. Teixeira</span>.
+        <span class="title">Estimating roadside vegetation height for maintenance decision-making.</span>
+        <span class="venue">Revista Brasileira de Computação Aplicada</span>, v. 17, 2025.</li>
+      <li>V. I. A. Medeiros, C. A. M. Argenta, F. S. Ruver, G. Barbosa, T. M. Ventura, <span class="me">R. F. S. Teixeira</span>.
+        <span class="title">Um conjunto de dados para estimativa de localização de objetos em uma rodovia.</span>
+        <span class="venue">Dataset Showcase Workshop (DSW)</span>, 2024.</li>
+      <li>R. V. A. Monteiro, <span class="me">R. F. S. Teixeira</span>, A. S. Bretas.
+        <span class="title">Power quality disturbances diagnosis: a 2D densely connected convolutional network framework.</span>
+        <span class="venue">Electric Power Systems Research</span>, v. 212, 2022.</li>
+      <li>R. V. A. Monteiro, J. C. R. de Santana, <span class="me">R. F. S. Teixeira</span>, A. S. Bretas, R. Aguiar, C. E. P. Poma.
+        <span class="title">Non-intrusive load monitoring using artificial intelligence classifiers: performance analysis of machine learning techniques.</span>
+        <span class="venue">Electric Power Systems Research</span>, v. 198, 2021.</li>
+      <li>S. C. Dhulipala, R. V. A. Monteiro, <span class="me">R. F. S. Teixeira</span>, C. Ruben, A. Bretas, G. C. Guimarães.
+        <span class="title">Distributed model predictive control strategy for distribution networks Volt/VAR control: a smart buildings based approach.</span>
+        <span class="venue">IEEE Transactions on Industry Applications</span>, v. 55, 2019.</li>
+      <li><span class="me">R. F. S. Teixeira</span>, N. J. Leite.
+        <span class="title">A new framework for quality assessment of high-resolution fingerprint images.</span>
+        <span class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence</span>, v. 39, 2016.</li>
+      <li><span class="me">R. F. S. Teixeira</span>, N. J. Leite.
+        <span class="title">Improving pore extraction in high resolution fingerprint images using spatial analysis.</span>
+        <span class="venue">IEEE International Conference on Image Processing (ICIP)</span>, 2014.</li>
+    </ul>
+    <p class="note">Full list on my <a href="http://lattes.cnpq.br/5079017129840047">Lattes CV</a>.</p>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <h3>2026/2</h3>
+    <ul>
+      <li><a href="/deep/">Deep Learning</a> (graduate)</li>
+      <li><a href="/micro/">Microcontrollers</a> (undergraduate)</li>
+      <li><a href="/prog/">Introduction to Computer Programming</a> (undergraduate)</li>
+    </ul>
+    <h3>Previous terms</h3>
+    <ul>
+      <li><a href="/meta/">Metaheuristics</a> (graduate, 2026/1)</li>
+      <li><a href="/prog/20261/">Introduction to Computer Programming</a> (2026/1)</li>
+      <li><a href="/ia/">Artificial Intelligence</a> (2025/2)</li>
+      <li><a href="/prog/20252/">Introduction to Computer Programming</a> (2025/2)</li>
+      <li>Also: Machine Learning, Computer Vision, Data Structures, Design and Analysis of Algorithms</li>
+    </ul>
+    <p class="note">Course pages are in Portuguese.</p>
+  </section>
+
+  <section id="service">
+    <h2>Academic Service</h2>
+    <ul class="dated">
+      <li><span class="when">2022–2024</span><span>Director, Technological Innovation Office, UFMT</span></li>
+      <li><span class="when">2020–2023</span><span>Coordinator, Export Qualification Program in Mato Grosso (PEIEX-MT), first edition</span></li>
+      <li><span class="when">2016–2017</span><span>Manager of Research and Graduate Studies, Várzea Grande Campus, UFMT</span></li>
+      <li><span class="when">2016</span><span>Manager of Undergraduate Studies and Extension, Várzea Grande Campus, UFMT</span></li>
+      <li><span class="when">2014</span><span>Undergraduate Program Coordinator, Computer Engineering, UFMT</span></li>
+    </ul>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul class="dated">
+      <li><span class="when">2016</span><span>Ph.D. in Computer Science, University of Campinas (UNICAMP)</span></li>
+      <li><span class="when">2011</span><span>M.Sc. in Computer Science, University of Campinas (UNICAMP)</span></li>
+      <li><span class="when">2008</span><span>B.Sc. in Computer Science, Mato Grosso do Sul State University (UEMS)</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    Department of Electrical Engineering, FAET, Federal University of Mato Grosso, Cuiabá, MT, Brazil ·
+    <a href="mailto:raoni.teixeira@ufmt.br">raoni.teixeira@ufmt.br</a>
+  </footer>
+
+</div>
 </body>
 </html>
