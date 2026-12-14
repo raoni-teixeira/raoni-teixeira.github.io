@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BR-RoadDefects-GoPro: 15,905 annotated action-camera images of potholes, patches and cracking on Brazilian highways. Open data, CC BY 4.0.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BR-RoadDefects-GoPro dataset">
+<meta property="og:description" content="BR-RoadDefects-GoPro: 15,905 annotated action-camera images of potholes, patches and cracking on Brazilian highways. Open data, CC BY 4.0.">
+<meta property="og:url" content="https://raoni-teixeira.github.io/datasets/">
+<meta property="og:image" content="https://raoni-teixeira.github.io/datasets/img/example-all.jpg">
+<link rel="canonical" href="https://raoni-teixeira.github.io/datasets/">
+<title>BR-RoadDefects-GoPro dataset · Raoni F. S. Teixeira</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="page">
+  <a class="back" href="/">← Raoni F. S. Teixeira</a>
+  <main>
+  <h1 class="page-title">BR-RoadDefects-GoPro</h1>
+  <p class="lead">Annotated action-camera images of potholes, patches and cracking on Brazilian highways</p>
+  <nav class="toc" aria-label="Dataset links">
+    <a href="https://zenodo.org/records/24990106">Download (Zenodo)</a>
+    <a href="https://arxiv.org/abs/2612.18544">Paper (arXiv)</a>
+    <a href="https://github.com/raoni-teixeira/br-roaddefects-gopro">Code (GitHub)</a>
+    <a href="#citation">How to cite</a>
+  </nav>
+
+  <section id="overview">
+    <h2>Overview</h2>
+    <p>The dataset has 15,905 full-resolution (1920×1080) frames from 173 GoPro Hero 13 Black recordings made in Mato Grosso, Brazil, between February 2025 and August 2026. It covers the three pavement distresses of the Brazilian Maintenance Condition Index (ICM, DNIT Resolution 6/2025-DIR). Seven trained annotators labelled the frames and a pavement engineer reviewed the annotations.</p>
+    <figure>
+      <img src="img/example-all.jpg" width="1560" height="877" alt="Concrete highway lane with patches outlined in blue, potholes in red and cracks in yellow">
+      <figcaption>Annotations drawn on a validation frame: potholes in red, patches in blue, cracked areas in yellow.</figcaption>
+    </figure>
+    <div class="pair">
+      <figure>
+        <img src="img/example-pothole.jpg" width="960" height="540" loading="lazy" alt="Asphalt highway with one large pothole inside a red box">
+        <figcaption>Pothole, marked with a box.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/example-crack.jpg" width="960" height="540" loading="lazy" alt="Asphalt highway with three cracked areas outlined by yellow polygons">
+        <figcaption>Cracked areas, marked with polygons.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="citation">
+    <h2>Citation</h2>
+    <div class="cite">
+      <p><strong>Citation required.</strong> Any work that uses this dataset must cite the following paper:</p>
+      <p>R. D. P. De Bel, P. E. P. Baptista, R. B. Tormin Filho, K. A. S. dos Santos, V. I. A. de Medeiros, M. R. Santos, J. L. de Moraes, R. L. S. da Silva, S. R. V. B. Ferreira, R. F. S. Teixeira. How Much Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera Dataset and Kilometer-Level Validation of the Brazilian Maintenance Condition Index. <a href="https://arxiv.org/abs/2612.18544">arXiv:2612.18544</a>, 2026.</p>
+      <details>
+        <summary>BibTeX</summary>
+<pre id="bibtex" tabindex="0">@misc{debel2026annotation,
+  title         = {How Much Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera Dataset and Kilometer-Level Validation of the Brazilian Maintenance Condition Index},
+  author        = {De Bel, Régis Désiré Philippe and Baptista, Paulo Eduardo Palma and Tormin Filho, Rheno Batista and dos Santos, Kethelen Amanda da Silva and de Medeiros, Victor Israel Anchieta and Santos, Mateus Reis and de Moraes, Josiel Loureiro and da Silva, Ruan Louzada Saturnino and Ferreira, Steferson Ryan Venâncio Barbosa and Teixeira, Raoni Florentino da Silva},
+  year          = {2026},
+  eprint        = {2612.18544},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.18544}
+}</pre>
+        <button type="button" id="copy-bibtex" hidden>Copy BibTeX</button>
+      </details>
+    </div>
+  </section>
+
+  <section id="contents">
+    <h2>Splits and Annotations</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Dataset splits">
+    <table>
+      <thead><tr><th scope="col">Split</th><th scope="col">Frames</th><th scope="col">Recordings</th><th scope="col">Potholes</th><th scope="col">Patches</th><th scope="col">Crack polygons</th></tr></thead>
+      <tbody>
+        <tr><td>Training</td><td>7,998</td><td>123</td><td>496</td><td>5,967</td><td>2,635</td></tr>
+        <tr><td>Validation</td><td>1,000</td><td>26</td><td>64</td><td>462</td><td>590</td></tr>
+        <tr><td>Test</td><td>6,907</td><td>24</td><td>411</td><td>4,132</td><td>2,286</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td>15,905</td><td>173</td><td>971</td><td>10,561</td><td>5,511</td></tr></tfoot>
+    </table>
+    </div>
+    <ul>
+      <li>Splits are by recording: frames from one video never appear in two splits.</li>
+      <li>Potholes and patches are annotated in every frame.</li>
+      <li>Cracks are annotated in 4,794 frames, flagged <code>crack_annotated = 1</code> in the metadata. The others may contain unlabelled cracks: do not use them as crack negatives.</li>
+      <li>312 frames come from city streets and five were recorded at dusk or night. Filter <code>scene == "highway"</code> for a highway-only subset; the flag was assigned automatically and is approximate.</li>
+    </ul>
+  </section>
+
+  <section id="download">
+    <h2>Files</h2>
+    <p>All files are on <a href="https://zenodo.org/records/24990106">Zenodo</a> (about 9.7 GB in total), DOI <a href="https://doi.org/10.5281/zenodo.24990106">10.5281/zenodo.24990106</a>.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Dataset files">
+    <table>
+      <thead><tr><th scope="col">File</th><th scope="col" class="text">Contents</th><th scope="col">Size</th></tr></thead>
+      <tbody>
+        <tr><td>images_train.zip</td><td class="text">Training frames (JPEG)</td><td>4.8&nbsp;GB</td></tr>
+        <tr><td>images_val.zip</td><td class="text">Validation frames (JPEG)</td><td>577&nbsp;MB</td></tr>
+        <tr><td>images_test.zip</td><td class="text">Test frames (JPEG)</td><td>4.3&nbsp;GB</td></tr>
+        <tr><td>labels.zip</td><td class="text">YOLO boxes: potholes and patches</td><td>3.1&nbsp;MB</td></tr>
+        <tr><td>annotations.zip</td><td class="text">COCO boxes and polygons: all three classes</td><td>1.2&nbsp;MB</td></tr>
+        <tr><td>metadata.csv</td><td class="text">Recording, campaign, scene and counts per frame</td><td>849&nbsp;kB</td></tr>
+        <tr><td>dataset.yaml</td><td class="text">Ultralytics YOLO configuration</td><td>93&nbsp;B</td></tr>
+        <tr><td>evaluate.py</td><td class="text">Evaluation script used for the baselines</td><td>4&nbsp;kB</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="baselines">
+    <h2>Baselines</h2>
+    <p>Detection results on the test split, for models trained on the training split:</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Baseline results">
+    <table>
+      <thead><tr><th scope="col">Model</th><th scope="col">Pothole AP50</th><th scope="col">Patch AP50</th><th scope="col">mAP50</th></tr></thead>
+      <tbody>
+        <tr><td>YOLO26s</td><td>0.580</td><td>0.665</td><td>0.622</td></tr>
+        <tr><td>YOLO26m</td><td>0.597</td><td>0.673</td><td>0.635</td></tr>
+        <tr><td>RF-DETR Medium</td><td>0.583</td><td>0.681</td><td>0.632</td></tr>
+        <tr><td>Ensemble of the three</td><td>0.623</td><td>0.730</td><td>0.677</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">The ensemble uses horizontal flips and weighted box fusion. For crack segmentation, YOLO26m-seg reaches a mask AP50 of 0.481 on the 1,766 crack-annotated test frames.</p>
+  </section>
+
+  <section id="license">
+    <h2>License and Privacy</h2>
+    <p>The dataset is released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Rights are held jointly by ANTT and UFMT under the R&amp;D contract between UFMT and Concessionária Nova Rota do Oeste. Images courtesy of Concessionária Nova Rota do Oeste.</p>
+    <p>Faces and licence plates were blurred. If you find an identifiable person or plate, please <a href="mailto:raoni.teixeira@ufmt.br">write to me</a>.</p>
+  </section>
+  </main>
+
+  <footer><a href="/">Raoni F. S. Teixeira</a> · Federal University of Mato Grosso, Cuiabá, MT, Brazil</footer>
+</div>
+<script>
+  const copyButton = document.getElementById('copy-bibtex');
+  if (navigator.clipboard) {
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
+        copyButton.textContent = 'Copied';
+      } catch {
+        copyButton.textContent = 'Copy failed';
+      }
+      setTimeout(() => { copyButton.textContent = 'Copy BibTeX'; }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
