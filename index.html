@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Raoni F. S. Teixeira, Associate Professor at the Federal University of Mato Grosso (UFMT). Computer vision and machine learning.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Raoni F. S. Teixeira, PhD">
+<meta property="og:description" content="Associate Professor at UFMT, Brazil. Computer vision and machine learning for highway inspection and engineering.">
+<meta property="og:url" content="https://raoni-teixeira.github.io/">
+<meta property="og:image" content="https://raoni-teixeira.github.io/img/raoni.jpg">
+<link rel="canonical" href="https://raoni-teixeira.github.io/">
 <title>Raoni F. S. Teixeira, PhD</title>
 <style>
   :root {
@@ -11,11 +18,26 @@
     --muted: #666;
     --rule: #ddd;
     --link: #1a5fb4;
+    --bg: #fff;
+    --soft: #f6f6f4;
+    --accent: #b45309;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #e4e4e1;
+      --muted: #a3a3a0;
+      --rule: #3a3a3a;
+      --link: #8ab8f0;
+      --bg: #181818;
+      --soft: #232323;
+      --accent: #e8a04c;
+    }
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    background: #fff;
+    background: var(--bg);
     color: var(--text);
     font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
     font-size: 17px;
@@ -103,6 +125,59 @@
 
   .project p { margin-bottom: 0.5rem; }
 
+  /* section navigation */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.85rem;
+  }
+  section { scroll-margin-top: 1rem; }
+  a:focus-visible, button:focus-visible, summary:focus-visible, pre:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+
+  /* datasets */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td { padding: 0.35rem 0.6rem; text-align: right; border-bottom: 1px solid var(--rule); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  thead th { color: var(--muted); font-weight: 600; }
+  tfoot td { font-weight: 600; }
+  .cite {
+    margin: 1.2rem 0;
+    padding: 0.9rem 1.1rem;
+    background: var(--soft);
+    border-left: 3px solid var(--accent);
+  }
+  .cite p { margin-bottom: 0.6rem; }
+  .cite summary { cursor: pointer; font-family: var(--sans); font-size: 0.85rem; color: var(--link); }
+  .cite pre {
+    margin: 0.7rem 0;
+    overflow-x: auto;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+  .cite button {
+    font: 0.8rem var(--sans);
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 0.3rem 0.8rem;
+    cursor: pointer;
+  }
 
   footer {
     margin-top: 3rem;
@@ -139,6 +214,17 @@
     </div>
     <img class="photo" src="img/raoni.jpg" alt="Photo of Raoni F. S. Teixeira" width="150" height="180">
   </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#datasets">Datasets</a>
+    <a href="#publications">Publications</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#students">Students</a>
+    <a href="#service">Service</a>
+    <a href="#education">Education</a>
+  </nav>
 
   <section id="about">
     <h2>About</h2>
@@ -179,9 +265,48 @@
     </div>
   </section>
 
+  <section id="datasets">
+    <h2>Datasets</h2>
+    <h3><a href="https://zenodo.org/records/24990106">BR-RoadDefects-GoPro</a></h3>
+    <p>Annotated action-camera images of potholes, patches and cracking on Brazilian highways: 15,905 full-resolution (1920×1080) frames from 173 GoPro recordings made in Mato Grosso between February 2025 and August 2026. It covers the three pavement distresses of the Brazilian Maintenance Condition Index (ICM), with boxes for potholes and patches and polygons for cracked areas. Faces and licence plates are blurred.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Dataset splits">
+    <table>
+      <thead><tr><th scope="col">Split</th><th scope="col">Frames</th><th scope="col">Recordings</th><th scope="col">Potholes</th><th scope="col">Patches</th><th scope="col">Crack polygons</th></tr></thead>
+      <tbody>
+        <tr><td>Training</td><td>7,998</td><td>123</td><td>496</td><td>5,967</td><td>2,635</td></tr>
+        <tr><td>Validation</td><td>1,000</td><td>26</td><td>64</td><td>462</td><td>590</td></tr>
+        <tr><td>Test</td><td>6,907</td><td>24</td><td>411</td><td>4,132</td><td>2,286</td></tr>
+      </tbody>
+      <tfoot><tr><td>Total</td><td>15,905</td><td>173</td><td>971</td><td>10,561</td><td>5,511</td></tr></tfoot>
+    </table>
+    </div>
+    <p class="note">Splits are by recording: frames from one video never appear in two splits. Cracks are annotated in 4,794 of the frames; the others may contain unlabelled cracks and should not be used as crack negatives.</p>
+    <p><a href="https://zenodo.org/records/24990106">Download from Zenodo</a> (about 9.7 GB, YOLO and COCO formats) · <a href="https://github.com/raoni-teixeira/br-roaddefects-gopro">Code</a> · <a href="https://arxiv.org/abs/2612.18544">Paper</a> · License: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <div class="cite">
+      <p><strong>Citation required.</strong> Any work that uses this dataset must cite the following paper:</p>
+      <p>R. D. P. De Bel, P. E. P. Baptista, R. B. Tormin Filho, K. A. S. dos Santos, V. I. A. de Medeiros, M. R. Santos, J. L. de Moraes, R. L. S. da Silva, S. R. V. B. Ferreira, R. F. S. Teixeira. How Much Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera Dataset and Kilometer-Level Validation of the Brazilian Maintenance Condition Index. <a href="https://arxiv.org/abs/2612.18544">arXiv:2612.18544</a>, 2026.</p>
+      <details>
+        <summary>BibTeX</summary>
+<pre id="bibtex" tabindex="0">@misc{debel2026annotation,
+  title         = {How Much Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera Dataset and Kilometer-Level Validation of the Brazilian Maintenance Condition Index},
+  author        = {De Bel, Régis Désiré Philippe and Baptista, Paulo Eduardo Palma and Tormin Filho, Rheno Batista and dos Santos, Kethelen Amanda da Silva and de Medeiros, Victor Israel Anchieta and Santos, Mateus Reis and de Moraes, Josiel Loureiro and da Silva, Ruan Louzada Saturnino and Ferreira, Steferson Ryan Venâncio Barbosa and Teixeira, Raoni Florentino da Silva},
+  year          = {2026},
+  eprint        = {2612.18544},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.18544}
+}</pre>
+        <button type="button" id="copy-bibtex" hidden>Copy BibTeX</button>
+      </details>
+    </div>
+  </section>
+
   <section id="publications">
     <h2>Selected Publications</h2>
     <ul class="pubs">
+      <li>R. D. P. De Bel, P. E. P. Baptista, R. B. Tormin Filho, K. A. S. dos Santos, V. I. A. de Medeiros, M. R. Santos, J. L. de Moraes, R. L. S. da Silva, S. R. V. B. Ferreira, <span class="me">R. F. S. Teixeira</span>.
+        <span class="title">How Much Annotation Does Automatic Road Condition Scoring Need? A Compact Action-Camera Dataset and Kilometer-Level Validation of the Brazilian Maintenance Condition Index.</span>
+        <span class="venue">Preprint</span>, <a href="https://arxiv.org/abs/2612.18544">arXiv:2612.18544</a>, 2026. [<a href="#datasets">dataset</a>]</li>
       <li>O. A. Guedes, L. J. P. S. G. Moussa, L. R. A. Estrela, <span class="me">R. F. S. Teixeira</span>, C. R. A. Estrela, R. V. A. Monteiro, G. Lai, C. Estrela.
         <span class="title">Deep learning-based detection of simulated root resorption in scenarios involving image-degrading artifacts: an in vitro study.</span>
         <span class="venue">Dental Traumatology</span>, 2026.</li>
@@ -274,5 +399,20 @@
   </footer>
 
 </div>
+<script>
+  const copyButton = document.getElementById('copy-bibtex');
+  if (navigator.clipboard) {
+    copyButton.hidden = false;
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
+        copyButton.textContent = 'Copied';
+      } catch {
+        copyButton.textContent = 'Copy failed';
+      }
+      setTimeout(() => { copyButton.textContent = 'Copy BibTeX'; }, 2000);
+    });
+  }
+</script>
 </body>
 </html>
